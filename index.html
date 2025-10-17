@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gestos — Paciente / Enfermeiro (HTML+JS)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Projeto Gestos — Paciente & Enfermeiro</h1>
+    <nav>
+      <button id="nav-patient">Paciente</button>
+      <button id="nav-nurse">Enfermeiro</button>
+    </nav>
+    <div id="ws-status" class="ws-status">WS: fechado</div>
+  </header>
+  <main id="app" class="container">
+    <!-- Views will be injected here -->
+  </main>
+
+  <template id="patient-template">
+    <section class="panel">
+      <h2>Paciente</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="btn-request">Pedir detecção (envia WS)</button>
+        <button id="btn-simulate">Simular gesto local</button>
+      </div>
+      <div class="last-message">
+        <h3>Última mensagem recebida</h3>
+        <div id="last-msg">Nenhuma</div>
+      </div>
+    </section>
+  </template>
+
+  <template id="nurse-template">
+    <section class="panel">
+      <h2>Enfermeiro</h2>
+      <div class="filter">
+        <input id="filter-input" placeholder="Filtrar mensagens..." />
+      </div>
+      <div id="log" class="log"></div>
+    </section>
+  </template>
+
+  <script src="websocket.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
